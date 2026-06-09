@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Mehta Jewellers — Luxury Theme Tokens (Tailwind v4 @theme)
+   ============================================================ */
+@theme {
+  /* Brand palette — exact showroom colours */
+  --color-ink: #111111; /* brand black */
+  --color-ink-soft: #1c1c1c;
+  --color-ivory: #fbfaf5; /* paper off-white (text on dark) */
+  --color-cream: #f8f5ee; /* warm cream section background */
+  --color-white: #ffffff;
+
+  --color-gold: #d4af37; /* brand gold */
+  --color-gold-light: #e6cf84;
+  --color-gold-dark: #a9852b;
+  --color-rose: #b76e79; /* muted rose accent */
+
+  --color-charcoal-50: #f6f5f3;
+  --color-charcoal-100: #e8e7e3;
+  --color-charcoal-200: #cbcac4;
+  --color-charcoal-300: #a5a49d;
+  --color-charcoal-400: #78776f;
+  --color-charcoal-500: #56554e;
+  --color-charcoal-600: #3a3a35;
+  --color-charcoal-700: #262623;
+  --color-charcoal-800: #1a1a18;
+  --color-charcoal-900: #111111;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-luxe: 0 20px 60px -20px rgba(14, 14, 16, 0.35);
+  --shadow-gold: 0 10px 40px -12px rgba(197, 162, 83, 0.45);
+
+  /* Animations */
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-float: float 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-charcoal-100;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal-700 antialiased;
+    font-family: var(--font-sans);
+    margin: 0;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    @apply text-ink font-medium tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-ink;
+  }
+}
+
+/* ============================================================
+   Reusable component utilities
+   ============================================================ */
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-gold-gradient {
+    @apply bg-gradient-to-r from-gold-dark via-gold to-gold-light bg-clip-text text-transparent;
+  }
+
+  .btn-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      var(--color-gold-dark) 0%,
+      var(--color-gold-light) 45%,
+      var(--color-gold) 55%,
+      var(--color-gold-dark) 100%
+    );
+    background-size: 200% auto;
+    @apply animate-[shimmer_3s_linear_infinite];
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/40 to-transparent;
+  }
+}
+
+/* Hide scrollbars on horizontal scroll strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

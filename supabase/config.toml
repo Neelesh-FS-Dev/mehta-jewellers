@@ -1,0 +1,22 @@
+# Minimal Supabase CLI config. Run `supabase init` to regenerate the full file
+# for your CLI version, or `supabase link --project-ref <ref>` to connect a
+# hosted project, then `supabase db push` (migrations) and `supabase db reset`
+# (migrations + seed.sql).
+
+project_id = "mehta-jewellers"
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[storage]
+enabled = true
+
+[auth]
+enabled = true
+# Email/password admin login. Disable public sign-ups in the dashboard so only
+# you can create admin users (Authentication → Providers → Email).
+enable_signup = false
