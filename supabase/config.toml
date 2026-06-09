@@ -20,3 +20,8 @@ enabled = true
 # Email/password admin login. Disable public sign-ups in the dashboard so only
 # you can create admin users (Authentication → Providers → Email).
 enable_signup = false
+
+[functions.update-gold-rates]
+# Invoked by a scheduled cron, not an end user — no JWT required.
+# Protect it with the CRON_SECRET secret instead (sent as the x-cron-secret header).
+verify_jwt = false

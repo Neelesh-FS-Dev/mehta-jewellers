@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase'
+import { deleteImageByUrl } from '@/api/storage'
 import type { GalleryItem, GalleryInsert } from '@/types/models'
 
 export async function getGallery(activeOnly = true): Promise<GalleryItem[]> {
@@ -40,6 +41,15 @@ export async function updateGalleryItem(
 }
 
 export async function deleteGalleryItem(id: string): Promise<void> {
+  const { data: existing } = await supabase
+    .from('gallery')
+    .select('image_url')
+    .eq('id', id)
+    .maybeSingle()
+  if (existing?.image_url) {
+    await deleteImageByUrl('gallery', existing.image_url).catch(() => {})
+  }
+
   const { error } = await supabase.from('gallery').delete().eq('id', id)
   if (error) throw error
 }

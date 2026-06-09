@@ -4,6 +4,7 @@ import { ArrowUpRight, FolderOpen } from 'lucide-react'
 import { useCollections } from '@/hooks/useCollections'
 import { SEO } from '@/components/common/SEO'
 import { PageHero } from '@/components/common/PageHero'
+import { SafeImage } from '@/components/common/SafeImage'
 import { Skeleton } from '@/components/ui/Spinner'
 import { EmptyState } from '@/components/common/EmptyState'
 
@@ -51,17 +52,11 @@ export default function Collections() {
                   to={`/collections/${c.slug}`}
                   className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink"
                 >
-                  {c.image_url ? (
-                    <img
-                      src={c.image_url}
-                      alt={c.name}
-                      className="size-full object-cover opacity-85 transition-all duration-700 group-hover:scale-110"
-                    />
-                  ) : (
-                    <div className="flex size-full items-center justify-center bg-gradient-to-br from-charcoal-700 to-ink text-gold/30">
-                      <FolderOpen className="size-14" />
-                    </div>
-                  )}
+                  <SafeImage
+                    src={c.image_url}
+                    alt={c.name}
+                    className="opacity-85 transition-all duration-700 group-hover:scale-110"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <h3 className="font-serif text-2xl text-ivory">{c.name}</h3>

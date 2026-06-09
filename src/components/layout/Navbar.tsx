@@ -5,6 +5,7 @@ import { Menu, X, Phone } from 'lucide-react'
 import { siteConfig } from '@/config/site'
 import { cn } from '@/utils/cn'
 import { Button } from '@/components/ui/Button'
+import { Logo } from '@/components/common/Logo'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -37,13 +38,8 @@ export function Navbar() {
     >
       <nav className="container-luxe flex h-18 items-center justify-between py-3">
         {/* Logo */}
-        <Link to="/" className="group flex flex-col leading-none">
-          <span className="font-serif text-2xl font-semibold tracking-tight text-ink">
-            Mehta
-          </span>
-          <span className="text-[0.6rem] uppercase tracking-[0.4em] text-gold">
-            Jewellers
-          </span>
+        <Link to="/" aria-label="Mehta Jewellers — home">
+          <Logo variant="dark" />
         </Link>
 
         {/* Desktop links */}

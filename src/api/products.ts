@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase'
+import { deleteImageByUrl } from '@/api/storage'
 import type {
   Product,
   ProductInsert,
@@ -113,6 +114,18 @@ export async function updateProduct(
 }
 
 export async function deleteProduct(id: string): Promise<void> {
+  // Best-effort: clean up all image files from storage before deleting the
+  // product (the DB cascade will remove the product_images rows).
+  const { data: images } = await supabase
+    .from('product_images')
+    .select('image_url')
+    .eq('product_id', id)
+  await Promise.all(
+    (images ?? []).map((img) =>
+      deleteImageByUrl('products', img.image_url).catch(() => {}),
+    ),
+  )
+
   const { error } = await supabase.from('products').delete().eq('id', id)
   if (error) throw error
 }
@@ -126,6 +139,15 @@ export async function addProductImage(
 }
 
 export async function deleteProductImage(id: string): Promise<void> {
+  const { data: existing } = await supabase
+    .from('product_images')
+    .select('image_url')
+    .eq('id', id)
+    .maybeSingle()
+  if (existing?.image_url) {
+    await deleteImageByUrl('products', existing.image_url).catch(() => {})
+  }
+
   const { error } = await supabase.from('product_images').delete().eq('id', id)
   if (error) throw error
 }

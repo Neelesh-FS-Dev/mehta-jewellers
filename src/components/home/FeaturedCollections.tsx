@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, FolderOpen } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useFeaturedCollections } from '@/hooks/useCollections'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { SafeImage } from '@/components/common/SafeImage'
 import { Skeleton } from '@/components/ui/Spinner'
 
 export function FeaturedCollections() {
@@ -34,17 +35,11 @@ export function FeaturedCollections() {
               to={`/collections/${c.slug}`}
               className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink"
             >
-              {c.image_url ? (
-                <img
-                  src={c.image_url}
-                  alt={c.name}
-                  className="size-full object-cover opacity-80 transition-all duration-700 group-hover:scale-110 group-hover:opacity-90"
-                />
-              ) : (
-                <div className="flex size-full items-center justify-center bg-gradient-to-br from-charcoal-700 to-ink text-gold/30">
-                  <FolderOpen className="size-12" />
-                </div>
-              )}
+              <SafeImage
+                src={c.image_url}
+                alt={c.name}
+                className="opacity-80 transition-all duration-700 group-hover:scale-110 group-hover:opacity-90"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <h3 className="font-serif text-2xl text-ivory">{c.name}</h3>

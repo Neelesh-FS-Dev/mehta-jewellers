@@ -32,6 +32,9 @@ export function ProductGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
+              onError={(e) => {
+                e.currentTarget.style.visibility = 'hidden'
+              }}
               className="size-full object-cover"
             />
           ) : (

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Gem } from 'lucide-react'
 import type { ProductWithImages } from '@/types/models'
 import { Badge } from '@/components/ui/Badge'
+import { SafeImage } from '@/components/common/SafeImage'
 
 function primaryImage(p: ProductWithImages): string | null {
   const imgs = p.product_images ?? []
@@ -30,18 +30,12 @@ export function ProductCard({
         className="group block overflow-hidden rounded-2xl border border-charcoal-100 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-luxe)]"
       >
         <div className="relative aspect-square overflow-hidden bg-cream">
-          {img ? (
-            <img
-              src={img}
-              alt={product.name}
-              loading="lazy"
-              className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-          ) : (
-            <div className="flex size-full items-center justify-center text-gold/40">
-              <Gem className="size-12" />
-            </div>
-          )}
+          <SafeImage
+            src={img}
+            alt={product.name}
+            loading="lazy"
+            className="transition-transform duration-700 group-hover:scale-110"
+          />
           {product.is_featured && (
             <Badge tone="gold" className="absolute left-3 top-3">
               Featured

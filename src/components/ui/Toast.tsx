@@ -2,6 +2,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
+  useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -36,6 +39,7 @@ const tones = {
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([])
+  const timers = useRef<number[]>([])
 
   const dismiss = useCallback((id: string) => {
     setToasts((t) => t.filter((x) => x.id !== id))
@@ -45,13 +49,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     (message: string, type: ToastType = 'success') => {
       const id = crypto.randomUUID()
       setToasts((t) => [...t, { id, type, message }])
-      window.setTimeout(() => dismiss(id), 4000)
+      const timer = window.setTimeout(() => dismiss(id), 4000)
+      timers.current.push(timer)
     },
     [dismiss],
   )
 
+  // Clear any pending auto-dismiss timers on unmount.
+  useEffect(() => {
+    const pending = timers.current
+    return () => pending.forEach(clearTimeout)
+  }, [])
+
+  // Stable context value so consumers don't re-render when toasts change.
+  const value = useMemo(() => ({ toast }), [toast])
+
   return (
-    <ToastContext.Provider value={{ toast }}>
+    <ToastContext.Provider value={value}>
       {children}
       {createPortal(
         <div className="fixed bottom-4 right-4 z-[200] flex w-full max-w-sm flex-col gap-2">

@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Lock } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { loginSchema, type LoginFormValues } from '@/utils/validation'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import { SEO } from '@/components/common/SEO'
+import { LogoMark } from '@/components/common/Logo'
 import { Field, Input } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
 
@@ -50,9 +50,7 @@ export default function Login() {
       <div className="flex min-h-screen items-center justify-center bg-ink px-4">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-              <Lock className="size-6" />
-            </div>
+            <LogoMark className="mx-auto mb-4 size-24 rounded-2xl ring-1 ring-gold/30" />
             <div className="flex flex-col items-center leading-none">
               <span className="font-serif text-3xl font-semibold text-ivory">
                 Mehta Jewellers

@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase'
+import { deleteImageByUrl } from '@/api/storage'
 import type { Testimonial, TestimonialInsert } from '@/types/models'
 
 export async function getTestimonials(
@@ -52,6 +53,15 @@ export async function updateTestimonial(
 }
 
 export async function deleteTestimonial(id: string): Promise<void> {
+  const { data: existing } = await supabase
+    .from('testimonials')
+    .select('avatar_url')
+    .eq('id', id)
+    .maybeSingle()
+  if (existing?.avatar_url) {
+    await deleteImageByUrl('testimonials', existing.avatar_url).catch(() => {})
+  }
+
   const { error } = await supabase.from('testimonials').delete().eq('id', id)
   if (error) throw error
 }

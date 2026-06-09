@@ -122,7 +122,9 @@ create table if not exists gold_rates (
   effective_date date not null default current_date,
   is_active      boolean not null default true,
   created_at     timestamptz not null default now(),
-  updated_at     timestamptz not null default now()
+  updated_at     timestamptz not null default now(),
+  -- One rate per metal + purity per day (enables daily upserts).
+  unique (metal, purity, effective_date)
 );
 create index if not exists gold_rates_active_idx on gold_rates(is_active, effective_date desc);
 

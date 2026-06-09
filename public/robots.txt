@@ -1,0 +1,7 @@
+# Mehta Jewellers — robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Replace the domain below with your production domain.
+Sitemap: https://mehtajewellers.example.com/sitemap.xml

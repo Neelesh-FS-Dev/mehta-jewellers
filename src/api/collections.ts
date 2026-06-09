@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase'
+import { deleteImageByUrl } from '@/api/storage'
 import type {
   Collection,
   CollectionInsert,
@@ -86,6 +87,16 @@ export async function updateCollection(
 }
 
 export async function deleteCollection(id: string): Promise<void> {
+  // Best-effort: remove the cover image from storage before the row.
+  const { data: existing } = await supabase
+    .from('collections')
+    .select('image_url')
+    .eq('id', id)
+    .maybeSingle()
+  if (existing?.image_url) {
+    await deleteImageByUrl('collections', existing.image_url).catch(() => {})
+  }
+
   const { error } = await supabase.from('collections').delete().eq('id', id)
   if (error) throw error
 }

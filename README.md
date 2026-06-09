@@ -103,6 +103,25 @@ the admin uploaders write straight to them.
 The migration adds `inquiries` and `appointments` to the `supabase_realtime`
 publication, so the admin inboxes update live with no extra config.
 
+### Automated gold/silver rates (optional)
+
+By default the admin sets rates manually. To auto-refresh them daily from live
+spot prices, deploy the included Edge Function:
+
+```bash
+supabase db push                               # adds the gold_rates unique constraint
+supabase secrets set RATE_MARKUP_PERCENT=8     # your premium over spot
+supabase secrets set CRON_SECRET="$(openssl rand -hex 16)"
+supabase functions deploy update-gold-rates
+```
+
+It pulls spot from free, key-less APIs (gold-api.com + open.er-api.com),
+converts to per-gram in INR, applies your markup, and upserts `gold_rates` —
+which the ticker and homepage banner already read. Schedule it with
+[`supabase/functions/update-gold-rates/schedule.sql`](supabase/functions/update-gold-rates/schedule.sql)
+or the dashboard Cron UI. Full details in the
+[function README](supabase/functions/update-gold-rates/README.md).
+
 ---
 
 ## Scripts

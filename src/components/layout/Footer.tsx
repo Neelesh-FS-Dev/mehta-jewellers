@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import { siteConfig } from '@/config/site'
+import { Logo } from '@/components/common/Logo'
 
 /** Brand glyphs (lucide v1 removed brand logos for trademark reasons). */
 function InstagramIcon({ className }: { className?: string }) {
@@ -34,14 +35,7 @@ export function Footer() {
       <div className="container-luxe grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div>
-          <div className="flex flex-col leading-none">
-            <span className="font-serif text-2xl font-semibold text-ivory">
-              Mehta
-            </span>
-            <span className="text-[0.6rem] uppercase tracking-[0.4em] text-gold">
-              Jewellers
-            </span>
-          </div>
+          <Logo variant="light" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/60">
             {siteConfig.tagline}. Crafting heirlooms in gold, diamond and silver
             for generations.

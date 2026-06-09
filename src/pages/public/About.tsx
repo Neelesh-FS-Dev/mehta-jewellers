@@ -147,6 +147,9 @@ export default function About() {
                   src={g.image_url}
                   alt={g.title ?? 'Gallery image'}
                   loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none'
+                  }}
                   className="w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </motion.div>
