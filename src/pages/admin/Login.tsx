@@ -47,7 +47,7 @@ export default function Login() {
   return (
     <>
       <SEO title="Admin Login" noIndex />
-      <div className="flex min-h-screen items-center justify-center bg-ink px-4">
+      <div className="flex min-h-dvh items-center justify-center bg-ink px-4">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center">
             <LogoMark className="mx-auto mb-4 size-24 rounded-2xl ring-1 ring-gold/30" />

@@ -9,6 +9,8 @@ import { PageLoader } from '@/components/ui/Spinner'
 import Home from '@/pages/public/Home'
 const Collections = lazy(() => import('@/pages/public/Collections'))
 const CollectionDetail = lazy(() => import('@/pages/public/CollectionDetail'))
+const CategoriesPage = lazy(() => import('@/pages/public/Categories'))
+const CategoryDetail = lazy(() => import('@/pages/public/CategoryDetail'))
 const ProductDetail = lazy(() => import('@/pages/public/ProductDetail'))
 const About = lazy(() => import('@/pages/public/About'))
 const Contact = lazy(() => import('@/pages/public/Contact'))
@@ -20,6 +22,7 @@ const Login = lazy(() => import('@/pages/admin/Login'))
 const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
 const ProductsAdmin = lazy(() => import('@/pages/admin/ProductsAdmin'))
 const CollectionsAdmin = lazy(() => import('@/pages/admin/CollectionsAdmin'))
+const CategoriesAdmin = lazy(() => import('@/pages/admin/CategoriesAdmin'))
 const GalleryAdmin = lazy(() => import('@/pages/admin/GalleryAdmin'))
 const TestimonialsAdmin = lazy(() => import('@/pages/admin/TestimonialsAdmin'))
 const GoldRatesAdmin = lazy(() => import('@/pages/admin/GoldRatesAdmin'))
@@ -35,6 +38,8 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="collections" element={<Collections />} />
           <Route path="collections/:slug" element={<CollectionDetail />} />
+          <Route path="categories" element={<CategoriesPage />} />
+          <Route path="categories/:slug" element={<CategoryDetail />} />
           <Route path="product/:slug" element={<ProductDetail />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
@@ -51,6 +56,7 @@ export default function App() {
             <Route index element={<Dashboard />} />
             <Route path="products" element={<ProductsAdmin />} />
             <Route path="collections" element={<CollectionsAdmin />} />
+            <Route path="categories" element={<CategoriesAdmin />} />
             <Route path="gallery" element={<GalleryAdmin />} />
             <Route path="testimonials" element={<TestimonialsAdmin />} />
             <Route path="gold-rates" element={<GoldRatesAdmin />} />

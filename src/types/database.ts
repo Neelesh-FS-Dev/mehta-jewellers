@@ -48,12 +48,41 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['collections']['Insert']>
         Relationships: []
       }
+      categories: {
+        Row: {
+          id: string
+          name: string
+          slug: string
+          description: string | null
+          image_url: string | null
+          is_featured: boolean
+          is_active: boolean
+          sort_order: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          slug: string
+          description?: string | null
+          image_url?: string | null
+          is_featured?: boolean
+          is_active?: boolean
+          sort_order?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: Partial<Database['public']['Tables']['categories']['Insert']>
+        Relationships: []
+      }
       products: {
         Row: {
           id: string
           name: string
           slug: string
           collection_id: string | null
+          category_id: string | null
           description: string | null
           material: string | null
           purity: string | null
@@ -73,6 +102,7 @@ export interface Database {
           name: string
           slug: string
           collection_id?: string | null
+          category_id?: string | null
           description?: string | null
           material?: string | null
           purity?: string | null

@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   Gem,
   FolderOpen,
+  Tag,
   Images,
   Star,
   Coins,
@@ -22,6 +23,7 @@ const nav = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/products', label: 'Products', icon: Gem },
   { to: '/admin/collections', label: 'Collections', icon: FolderOpen },
+  { to: '/admin/categories', label: 'Categories', icon: Tag },
   { to: '/admin/gallery', label: 'Gallery', icon: Images },
   { to: '/admin/testimonials', label: 'Testimonials', icon: Star },
   { to: '/admin/gold-rates', label: 'Gold Rates', icon: Coins },
@@ -40,7 +42,7 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-charcoal-50">
+    <div className="min-h-dvh bg-charcoal-50">
       <ScrollToTop />
 
       {/* Sidebar */}

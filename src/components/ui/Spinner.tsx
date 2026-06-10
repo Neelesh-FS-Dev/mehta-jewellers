@@ -7,7 +7,7 @@ export function Spinner({ className }: { className?: string }) {
 
 export function PageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
-    <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3">
+    <div className="flex min-h-[40dvh] flex-col items-center justify-center gap-3">
       <Spinner className="size-8" />
       <p className="text-sm text-charcoal-400">{label}</p>
     </div>

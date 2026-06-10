@@ -17,7 +17,7 @@ interface PageHeroProps {
 /** Compact page header used across interior public pages. */
 export function PageHero({ eyebrow, title, subtitle, crumbs }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-ink py-16 text-center text-ivory sm:py-20">
+    <section className="relative overflow-hidden bg-ink section-py-sm text-center text-ivory">
       <div className="absolute inset-0 -z-10">
         <div className="absolute -left-20 top-0 size-72 rounded-full bg-gold/15 blur-3xl" />
         <div className="absolute -right-20 bottom-0 size-72 rounded-full bg-rose/10 blur-3xl" />
@@ -32,7 +32,7 @@ export function PageHero({ eyebrow, title, subtitle, crumbs }: PageHeroProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="font-serif text-4xl text-ivory sm:text-5xl lg:text-6xl"
+          className="font-serif text-fluid-5xl text-ivory"
         >
           {title}
         </motion.h1>

@@ -10,18 +10,20 @@ import type {
 interface ProductFilters {
   collectionId?: string
   collectionSlug?: string
+  categoryId?: string
   featured?: boolean
   search?: string
   activeOnly?: boolean
 }
 
 const PRODUCT_SELECT =
-  '*, product_images(*), collection:collections(id, name, slug)'
+  '*, product_images(*), collection:collections(id, name, slug), category:categories(id, name, slug)'
 
 export async function getProducts(
   filters: ProductFilters = {},
 ): Promise<ProductWithImages[]> {
-  const { collectionId, featured, search, activeOnly = true } = filters
+  const { collectionId, categoryId, featured, search, activeOnly = true } =
+    filters
 
   let query = supabase
     .from('products')
@@ -31,6 +33,7 @@ export async function getProducts(
 
   if (activeOnly) query = query.eq('is_active', true)
   if (collectionId) query = query.eq('collection_id', collectionId)
+  if (categoryId) query = query.eq('category_id', categoryId)
   if (featured) query = query.eq('is_featured', true)
   if (search) query = query.ilike('name', `%${search}%`)
 
@@ -61,6 +64,19 @@ export async function getProductsByCollectionSlug(
     .select(`${PRODUCT_SELECT}, collections!inner(slug)`)
     .eq('is_active', true)
     .eq('collections.slug', slug)
+    .order('sort_order', { ascending: true })
+  if (error) throw error
+  return (data ?? []) as ProductWithImages[]
+}
+
+export async function getProductsByCategorySlug(
+  slug: string,
+): Promise<ProductWithImages[]> {
+  const { data, error } = await supabase
+    .from('products')
+    .select(`${PRODUCT_SELECT}, categories!inner(slug)`)
+    .eq('is_active', true)
+    .eq('categories.slug', slug)
     .order('sort_order', { ascending: true })
   if (error) throw error
   return (data ?? []) as ProductWithImages[]

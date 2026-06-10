@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <SEO title="Page Not Found" noIndex />
-      <section className="container-luxe flex min-h-[70vh] flex-col items-center justify-center text-center">
+      <section className="container-luxe flex min-h-[70dvh] flex-col items-center justify-center text-center">
         <Gem className="size-14 text-gold/40" />
         <p className="mt-6 font-serif text-7xl text-ink">404</p>
         <h1 className="mt-2 font-serif text-2xl text-ink">Page Not Found</h1>

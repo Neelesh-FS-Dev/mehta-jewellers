@@ -16,7 +16,7 @@ export function TestimonialSlider() {
     setIndex((i) => (i + dir + testimonials.length) % testimonials.length)
 
   return (
-    <section className="bg-cream py-20">
+    <section className="bg-cream section-py">
       <div className="container-luxe">
         <SectionHeading
           eyebrow="Kind Words"
@@ -39,7 +39,7 @@ export function TestimonialSlider() {
                   <Star key={i} className="size-5 fill-gold text-gold" />
                 ))}
               </div>
-              <p className="font-serif text-2xl leading-relaxed text-ink sm:text-3xl">
+              <p className="font-serif text-fluid-3xl leading-relaxed text-ink">
                 "{t.message}"
               </p>
               <div className="mt-8 flex items-center justify-center gap-3">

@@ -92,7 +92,7 @@ export default function Contact() {
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
       />
 
-      <section className="container-luxe py-16">
+      <section className="container-luxe section-py">
         <div className="grid items-start gap-8 lg:grid-cols-5">
           {/* Contact info */}
           <motion.div

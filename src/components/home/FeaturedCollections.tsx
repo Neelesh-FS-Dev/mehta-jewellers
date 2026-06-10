@@ -10,7 +10,7 @@ export function FeaturedCollections() {
   const { data: collections, isLoading } = useFeaturedCollections()
 
   return (
-    <section className="container-luxe py-20">
+    <section className="container-luxe section-py">
       <SectionHeading
         eyebrow="Curated For You"
         title="Signature Collections"

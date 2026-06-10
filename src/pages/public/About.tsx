@@ -1,10 +1,47 @@
 import { motion } from 'framer-motion'
-import { Award, Gem, HeartHandshake, Sparkles } from 'lucide-react'
+import {
+  Award,
+  BadgeCheck,
+  Gem,
+  HeartHandshake,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react'
 import { useGallery } from '@/hooks/useGallery'
 import { SEO } from '@/components/common/SEO'
 import { PageHero } from '@/components/common/PageHero'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { siteConfig } from '@/config/site'
+
+const milestones = [
+  {
+    year: '1985',
+    title: 'A Family Begins',
+    body: 'Mehta Jewellers opens its first modest showroom, built on honesty and craftsmanship.',
+  },
+  {
+    year: '1998',
+    title: 'The Bridal Legacy',
+    body: 'Our signature bridal collections establish us as a name families trust for their most precious moments.',
+  },
+  {
+    year: '2010',
+    title: 'Certified Excellence',
+    body: 'We adopt BIS hallmarking and certified diamonds across our entire catalogue.',
+  },
+  {
+    year: 'Today',
+    title: 'Heritage Meets Modern',
+    body: 'Three generations on, we blend timeless artistry with contemporary design and service.',
+  },
+]
+
+const certifications = [
+  { icon: BadgeCheck, label: 'BIS Hallmarked Gold' },
+  { icon: ShieldCheck, label: 'IGI / GIA Certified Diamonds' },
+  { icon: Award, label: 'Award-Winning Craftsmanship' },
+  { icon: Gem, label: 'Ethically Sourced Gemstones' },
+]
 
 const values = [
   {
@@ -47,7 +84,7 @@ export default function About() {
       />
 
       {/* Story */}
-      <section className="container-luxe py-20">
+      <section className="container-luxe section-py">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -58,7 +95,7 @@ export default function About() {
             <span className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
               Since Our Beginning
             </span>
-            <h2 className="mt-3 font-serif text-3xl text-ink lg:text-4xl">
+            <h2 className="mt-3 font-serif text-fluid-4xl text-ink">
               Crafting Heirlooms That Last Generations
             </h2>
             <div className="mt-6 space-y-4 leading-relaxed text-charcoal-500">
@@ -97,8 +134,42 @@ export default function About() {
         </div>
       </section>
 
+      {/* Heritage timeline */}
+      <section className="bg-ink text-ivory">
+        <div className="container-luxe section-py">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.3em] text-gold">
+              Our Journey
+            </span>
+            <h2 className="text-fluid-4xl text-ivory">A Legacy in the Making</h2>
+            <div className="mx-auto mt-4 h-px w-20 bg-gradient-to-r from-gold to-gold-light" />
+          </div>
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {milestones.map((m, i) => (
+              <motion.div
+                key={m.year}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="relative rounded-2xl border border-white/10 bg-white/5 p-6"
+              >
+                <p className="font-serif text-fluid-3xl text-gold-gradient">
+                  {m.year}
+                </p>
+                <h3 className="mt-2 font-serif text-lg text-ivory">{m.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/60">
+                  {m.body}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Values */}
-      <section className="bg-cream py-20">
+      <section className="bg-cream section-py">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Why Choose Us"
@@ -125,9 +196,30 @@ export default function About() {
         </div>
       </section>
 
+      {/* Certifications */}
+      <section className="container-luxe section-py-sm">
+        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {certifications.map((c, i) => (
+            <motion.div
+              key={c.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: (i % 4) * 0.08 }}
+              className="flex flex-col items-center gap-3 text-center"
+            >
+              <div className="flex size-14 items-center justify-center rounded-full bg-gold/10 text-gold">
+                <c.icon className="size-7" />
+              </div>
+              <p className="text-sm font-medium text-charcoal-600">{c.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
       {/* Gallery */}
       {gallery && gallery.length > 0 && (
-        <section className="container-luxe py-20">
+        <section className="container-luxe section-py">
           <SectionHeading
             eyebrow="A Glimpse"
             title="Our Gallery"

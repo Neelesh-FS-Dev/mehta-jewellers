@@ -8,7 +8,7 @@ export function FeaturedProducts() {
   if (!isLoading && (!data || data.length === 0)) return null
 
   return (
-    <section className="container-luxe py-20">
+    <section className="container-luxe section-py">
       <SectionHeading
         eyebrow="Handpicked"
         title="Featured Pieces"

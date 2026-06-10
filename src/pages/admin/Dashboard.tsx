@@ -1,6 +1,7 @@
 import {
   Gem,
   FolderOpen,
+  Tag,
   Images,
   Star,
   MessageSquare,
@@ -68,6 +69,12 @@ export default function Dashboard() {
               to="/admin/collections"
             />
             <StatCard
+              label="Categories"
+              value={stats?.categories ?? 0}
+              icon={Tag}
+              to="/admin/categories"
+            />
+            <StatCard
               label="Gallery Images"
               value={stats?.gallery ?? 0}
               icon={Images}
@@ -93,6 +100,11 @@ export default function Dashboard() {
               <Link to="/admin/collections">
                 <Button variant="outline" size="sm">
                   <Plus className="size-4" /> Add Collection
+                </Button>
+              </Link>
+              <Link to="/admin/categories">
+                <Button variant="outline" size="sm">
+                  <Plus className="size-4" /> Add Category
                 </Button>
               </Link>
               <Link to="/admin/gold-rates">

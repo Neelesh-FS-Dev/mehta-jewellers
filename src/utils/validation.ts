@@ -48,6 +48,7 @@ export const productSchema = z.object({
   name: z.string().min(2, 'Name is required'),
   slug: z.string().min(2, 'Slug is required'),
   collection_id: z.string().optional().or(z.literal('')),
+  category_id: z.string().optional().or(z.literal('')),
   description: z.string().optional().or(z.literal('')),
   material: z.string().optional().or(z.literal('')),
   purity: z.string().optional().or(z.literal('')),
@@ -75,6 +76,19 @@ export const collectionSchema = z.object({
 })
 export type CollectionFormValues = z.output<typeof collectionSchema>
 export type CollectionFormInput = z.input<typeof collectionSchema>
+
+/** Admin: category form (shares the collection shape). */
+export const categorySchema = z.object({
+  name: z.string().min(2, 'Name is required'),
+  slug: z.string().min(2, 'Slug is required'),
+  description: z.string().optional().or(z.literal('')),
+  image_url: z.string().optional().or(z.literal('')),
+  is_featured: z.boolean().optional(),
+  is_active: z.boolean().optional(),
+  sort_order: z.coerce.number().int().min(0).optional(),
+})
+export type CategoryFormValues = z.output<typeof categorySchema>
+export type CategoryFormInput = z.input<typeof categorySchema>
 
 /** Admin: gallery form. */
 export const gallerySchema = z.object({

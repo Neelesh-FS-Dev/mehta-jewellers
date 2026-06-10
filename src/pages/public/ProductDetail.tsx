@@ -20,7 +20,7 @@ export default function ProductDetail() {
 
   if (isError || !product) {
     return (
-      <div className="container-luxe py-24">
+      <div className="container-luxe section-py">
         <EmptyState
           icon={Gem}
           title="Product not found"
@@ -97,7 +97,7 @@ export default function ProductDetail() {
                 {product.collection.name}
               </Badge>
             )}
-            <h1 className="font-serif text-4xl text-ink lg:text-5xl">
+            <h1 className="font-serif text-fluid-5xl text-ink">
               {product.name}
             </h1>
             <p className="mt-3 text-2xl font-medium text-gold-dark">

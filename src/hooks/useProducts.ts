@@ -29,6 +29,14 @@ export function useProductsByCollection(slug: string) {
   })
 }
 
+export function useProductsByCategory(slug: string) {
+  return useQuery({
+    queryKey: queryKeys.products.byCategory(slug),
+    queryFn: () => api.getProductsByCategorySlug(slug),
+    enabled: Boolean(slug),
+  })
+}
+
 export function useProductBySlug(slug: string) {
   return useQuery({
     queryKey: queryKeys.products.bySlug(slug),

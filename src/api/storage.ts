@@ -3,6 +3,7 @@ import { supabase } from '@/lib/supabase'
 export type StorageBucket =
   | 'products'
   | 'collections'
+  | 'categories'
   | 'gallery'
   | 'testimonials'
 

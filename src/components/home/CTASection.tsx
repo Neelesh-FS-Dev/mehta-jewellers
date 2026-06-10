@@ -6,7 +6,7 @@ import { buildWhatsAppLink } from '@/lib/whatsapp'
 
 export function CTASection() {
   return (
-    <section className="container-luxe py-20">
+    <section className="container-luxe section-py">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -18,7 +18,7 @@ export function CTASection() {
         <div className="absolute -bottom-24 -left-20 size-72 rounded-full bg-rose/10 blur-3xl" />
 
         <div className="relative">
-          <h2 className="mx-auto max-w-2xl font-serif text-3xl text-ivory sm:text-4xl lg:text-5xl">
+          <h2 className="mx-auto max-w-2xl font-serif text-fluid-4xl text-ivory">
             Visit Our Showroom for a Personal Experience
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-ivory/60">

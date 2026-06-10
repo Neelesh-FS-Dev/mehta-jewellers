@@ -14,7 +14,7 @@ export function Hero() {
         <div className="absolute -left-24 bottom-0 size-80 rounded-full bg-rose/10 blur-3xl" />
       </div>
 
-      <div className="container-luxe grid min-h-[88vh] items-center gap-12 py-20 lg:grid-cols-2">
+      <div className="container-luxe grid min-h-[88svh] items-center gap-12 py-16 sm:py-20 lg:min-h-160 lg:grid-cols-2">
         <div>
           <motion.span
             initial={{ opacity: 0, y: 16 }}
@@ -29,7 +29,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-balance font-serif text-5xl leading-[1.05] text-ivory sm:text-6xl lg:text-7xl"
+            className="text-balance font-serif text-fluid-hero text-ivory"
           >
             Timeless Elegance in{' '}
             <span className="text-gold-gradient italic">Gold & Diamonds</span>
@@ -39,7 +39,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 max-w-md text-lg leading-relaxed text-ivory/70"
+            className="mt-6 max-w-md text-fluid-lg leading-relaxed text-ivory/70"
           >
             Discover {siteConfig.name}'s curated collections of handcrafted
             jewellery — where heritage craftsmanship meets contemporary design.

@@ -22,13 +22,20 @@ export const queryKeys = {
       ['products', 'list', filters ?? {}] as const,
     featured: ['products', 'featured'] as const,
     bySlug: (slug: string) => ['products', 'slug', slug] as const,
-    byCollection: (collectionId: string) =>
-      ['products', 'collection', collectionId] as const,
+    byCollection: (collectionSlug: string) =>
+      ['products', 'collection', collectionSlug] as const,
+    byCategory: (categorySlug: string) =>
+      ['products', 'category', categorySlug] as const,
   },
   collections: {
     all: ['collections'] as const,
     featured: ['collections', 'featured'] as const,
     bySlug: (slug: string) => ['collections', 'slug', slug] as const,
+  },
+  categories: {
+    all: ['categories'] as const,
+    featured: ['categories', 'featured'] as const,
+    bySlug: (slug: string) => ['categories', 'slug', slug] as const,
   },
   gallery: { all: ['gallery'] as const },
   testimonials: {

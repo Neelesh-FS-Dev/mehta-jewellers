@@ -62,7 +62,7 @@ export default function Appointment() {
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Appointment' }]}
       />
 
-      <section className="container-luxe py-16">
+      <section className="container-luxe section-py">
         <div className="grid gap-10 lg:grid-cols-5">
           {/* Aside */}
           <div className="space-y-6 lg:col-span-2">

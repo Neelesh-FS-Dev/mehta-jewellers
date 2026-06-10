@@ -7,6 +7,7 @@ import {
   useProductMutations,
 } from '@/hooks/useProducts'
 import { useCollections } from '@/hooks/useCollections'
+import { useCategories } from '@/hooks/useCategories'
 import {
   productSchema,
   type ProductFormValues,
@@ -34,6 +35,7 @@ function primaryImage(p: ProductWithImages): string | null {
 export default function ProductsAdmin() {
   const { data, isLoading, error } = useProductsAdmin()
   const { data: collections } = useCollections()
+  const { data: categories } = useCategories()
   const { create, update, remove } = useProductMutations()
   const { toast } = useToast()
 
@@ -64,7 +66,8 @@ export default function ProductsAdmin() {
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.material?.toLowerCase().includes(q) ||
-        p.collection?.name.toLowerCase().includes(q),
+        p.collection?.name.toLowerCase().includes(q) ||
+        p.category?.name.toLowerCase().includes(q),
     )
   }, [data, search])
 
@@ -74,6 +77,7 @@ export default function ProductsAdmin() {
       name: '',
       slug: '',
       collection_id: '',
+      category_id: '',
       description: '',
       material: '',
       purity: '',
@@ -94,6 +98,7 @@ export default function ProductsAdmin() {
       name: p.name,
       slug: p.slug,
       collection_id: p.collection_id ?? '',
+      category_id: p.category_id ?? '',
       description: p.description ?? '',
       material: p.material ?? '',
       purity: p.purity ?? '',
@@ -114,6 +119,7 @@ export default function ProductsAdmin() {
       name: values.name,
       slug: values.slug,
       collection_id: values.collection_id || null,
+      category_id: values.category_id || null,
       description: values.description || null,
       material: values.material || null,
       purity: values.purity || null,
@@ -143,7 +149,12 @@ export default function ProductsAdmin() {
         onSuccess: (created) => {
           toast('Product created. Now add images.')
           // Switch into edit mode for the new product to add images.
-          setEditing({ ...created, product_images: [], collection: null })
+          setEditing({
+            ...created,
+            product_images: [],
+            collection: null,
+            category: null,
+          })
         },
         onError: (e) => toast(e.message, 'error'),
       })
@@ -314,16 +325,28 @@ export default function ProductsAdmin() {
             </Field>
           </div>
 
-          <Field label="Collection" error={errors.collection_id?.message}>
-            <Select {...register('collection_id')}>
-              <option value="">— No collection —</option>
-              {collections?.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </Select>
-          </Field>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Collection" error={errors.collection_id?.message}>
+              <Select {...register('collection_id')}>
+                <option value="">— No collection —</option>
+                {collections?.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Category" error={errors.category_id?.message}>
+              <Select {...register('category_id')}>
+                <option value="">— No category —</option>
+                {categories?.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          </div>
 
           <Field label="Description" error={errors.description?.message}>
             <Textarea

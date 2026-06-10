@@ -51,12 +51,27 @@ create table if not exists collections (
   updated_at  timestamptz not null default now()
 );
 
+-- Categories (global jewellery types, shared across collections) --------------
+create table if not exists categories (
+  id          uuid primary key default gen_random_uuid(),
+  name        text not null,
+  slug        text not null unique,
+  description text,
+  image_url   text,
+  is_featured boolean not null default false,
+  is_active   boolean not null default true,
+  sort_order  integer not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
 -- Products -------------------------------------------------------------------
 create table if not exists products (
   id               uuid primary key default gen_random_uuid(),
   name             text not null,
   slug             text not null unique,
   collection_id    uuid references collections(id) on delete set null,
+  category_id      uuid references categories(id) on delete set null,
   description      text,
   material         text,
   purity           text,
@@ -72,6 +87,7 @@ create table if not exists products (
   updated_at       timestamptz not null default now()
 );
 create index if not exists products_collection_idx on products(collection_id);
+create index if not exists products_category_idx on products(category_id);
 create index if not exists products_active_idx on products(is_active);
 
 -- Product images -------------------------------------------------------------
@@ -161,7 +177,7 @@ create index if not exists appointments_status_idx on appointments(status, prefe
 do $$
 declare t text;
 begin
-  foreach t in array array['collections','products','gallery','testimonials','gold_rates']
+  foreach t in array array['collections','categories','products','gallery','testimonials','gold_rates']
   loop
     execute format(
       'drop trigger if exists set_%1$s_updated_at on %1$s;
@@ -176,6 +192,7 @@ end $$;
 --   • Admin (authenticated): full CRUD on everything.
 -- ============================================================================
 alter table collections    enable row level security;
+alter table categories     enable row level security;
 alter table products       enable row level security;
 alter table product_images enable row level security;
 alter table gallery        enable row level security;
@@ -187,6 +204,10 @@ alter table appointments   enable row level security;
 -- Public read policies (only active rows) ------------------------------------
 drop policy if exists "public read active collections" on collections;
 create policy "public read active collections" on collections
+  for select using (is_active = true);
+
+drop policy if exists "public read active categories" on categories;
+create policy "public read active categories" on categories
   for select using (is_active = true);
 
 drop policy if exists "public read active products" on products;
@@ -225,7 +246,7 @@ do $$
 declare t text;
 begin
   foreach t in array array[
-    'collections','products','product_images','gallery',
+    'collections','categories','products','product_images','gallery',
     'testimonials','gold_rates','inquiries','appointments'
   ]
   loop
@@ -243,6 +264,7 @@ insert into storage.buckets (id, name, public)
 values
   ('products', 'products', true),
   ('collections', 'collections', true),
+  ('categories', 'categories', true),
   ('gallery', 'gallery', true),
   ('testimonials', 'testimonials', true)
 on conflict (id) do nothing;
@@ -250,25 +272,25 @@ on conflict (id) do nothing;
 drop policy if exists "public read media" on storage.objects;
 create policy "public read media" on storage.objects
   for select using (
-    bucket_id in ('products','collections','gallery','testimonials')
+    bucket_id in ('products','collections','categories','gallery','testimonials')
   );
 
 drop policy if exists "admin upload media" on storage.objects;
 create policy "admin upload media" on storage.objects
   for insert to authenticated with check (
-    bucket_id in ('products','collections','gallery','testimonials')
+    bucket_id in ('products','collections','categories','gallery','testimonials')
   );
 
 drop policy if exists "admin update media" on storage.objects;
 create policy "admin update media" on storage.objects
   for update to authenticated using (
-    bucket_id in ('products','collections','gallery','testimonials')
+    bucket_id in ('products','collections','categories','gallery','testimonials')
   );
 
 drop policy if exists "admin delete media" on storage.objects;
 create policy "admin delete media" on storage.objects
   for delete to authenticated using (
-    bucket_id in ('products','collections','gallery','testimonials')
+    bucket_id in ('products','collections','categories','gallery','testimonials')
   );
 
 -- ============================================================================

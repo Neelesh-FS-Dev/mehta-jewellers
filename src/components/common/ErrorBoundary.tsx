@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children
 
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-6 text-center text-ivory">
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-ink px-6 text-center text-ivory">
         <div className="flex flex-col items-center leading-none">
           <span className="font-serif text-3xl font-semibold text-ivory">
             Mehta Jewellers

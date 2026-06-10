@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 export interface DashboardStats {
   products: number
   collections: number
+  categories: number
   gallery: number
   testimonials: number
   newInquiries: number
@@ -33,6 +34,7 @@ export function useDashboardStats() {
       const [
         products,
         collections,
+        categories,
         gallery,
         testimonials,
         newInquiries,
@@ -42,6 +44,7 @@ export function useDashboardStats() {
       ] = await Promise.all([
         fetchCount('products'),
         fetchCount('collections'),
+        fetchCount('categories'),
         fetchCount('gallery'),
         fetchCount('testimonials'),
         fetchCount('inquiries', { column: 'status', value: 'new' }),
@@ -52,6 +55,7 @@ export function useDashboardStats() {
       return {
         products,
         collections,
+        categories,
         gallery,
         testimonials,
         newInquiries,

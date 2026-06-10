@@ -15,7 +15,7 @@ export function RateBanner() {
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold">
               <TrendingUp className="size-4" /> Live Rates
             </span>
-            <h2 className="mt-3 font-serif text-3xl text-ivory">
+            <h2 className="mt-3 font-serif text-fluid-3xl text-ivory">
               Today's Gold &amp; Silver Rates
             </h2>
             <p className="mt-2 text-sm text-ivory/50">
