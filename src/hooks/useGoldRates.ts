@@ -10,6 +10,15 @@ import * as api from '@/api/goldRates'
 import type { GoldRateInsert } from '@/types/models'
 
 /**
+ * Monotonic counter giving every realtime subscription a unique channel topic.
+ * A fixed topic name makes `supabase.channel(name)` hand back the channel that
+ * is *already* subscribed when this hook mounts in more than one component (or
+ * re-mounts under StrictMode), so the chained `.on('postgres_changes', …)`
+ * runs after `subscribe()` and throws. A unique topic per mount avoids that.
+ */
+let channelSeq = 0
+
+/**
  * Subscribe to live `gold_rates` changes so every open browser refreshes the
  * moment an admin edits a rate. Realtime is the primary update path; the slow
  * poll in `useLatestGoldRates` is only a fallback for when the socket drops or
@@ -22,7 +31,7 @@ function useGoldRatesRealtime() {
     if (!isSupabaseConfigured) return
 
     const channel = supabase
-      .channel('public:gold_rates')
+      .channel(`gold_rates:${++channelSeq}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'gold_rates' },
